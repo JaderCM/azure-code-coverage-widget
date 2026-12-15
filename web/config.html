@@ -25,6 +25,11 @@
             flex: 1;
         }
 
+        .project-label {
+            min-width: 110px;
+            font-size: 14px;
+        }
+
         input, select, button {
             color: rgba(var(--palette-neutral-100, 0, 0, 0), 1);
             font-size: 14px;
@@ -173,11 +178,22 @@
 </head>
 <body>
 <div class="row">
+    <label class="project-label" for="project">Source project</label>
+    <select id="project" class="search"></select>
+</div>
+<div class="row" id="project-manual-row" style="display:none;">
+    <label class="project-label" for="project-manual">Project name</label>
+    <input id="project-manual" class="search" type="text" placeholder="Type the source project name"/>
+    <button id="project-apply" type="button">Use project</button>
+</div>
+<div id="project-error" class="error" style="display:none;"></div>
+<div class="row">
     <input id="search" class="search" type="text" placeholder="Search pipelines by name or id"/>
     <button id="refresh">Refresh</button>
 </div>
-<div class="hint">Select one or more pipelines. Use Ctrl/Cmd or Shift to multi-select. Selected pipelines will be shown
-    in the widget.
+<div class="hint">Select one or more pipelines from the source project, which can differ from the dashboard project.
+    Use Ctrl/Cmd or Shift to multi-select. Selected pipelines will be shown in the widget. Changing the source
+    project clears the pipeline selection.
 </div>
 <select id="pipelines" multiple></select>
 <div class="footer">Tip: Make sure your builds publish code coverage results. This widget reads coverage from the latest

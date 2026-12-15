@@ -3,7 +3,7 @@
   "id": "code-coverage-widget",
   "name": "Code Coverage Widget",
   "description": "Dashboard widget that shows pie charts of code coverage from the last build for selected pipelines.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "publisher": "JaderCM",
   "public": true,
   "content": {
@@ -107,5 +107,5 @@
       }
     }
   ],
-  "scopes": [ "vso.build", "vso.test" ]
+  "scopes": [ "vso.build", "vso.test", "vso.project" ]
 }
