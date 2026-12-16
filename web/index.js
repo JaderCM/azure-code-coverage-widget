@@ -1,4 +1,6 @@
 ﻿(function(){
+  let loadSequence = 0;
+
   function formatPct(n){
     if (isNaN(n)) return "-";
     return (Math.round(n * 10) / 10).toFixed(1) + "%";
@@ -124,6 +126,7 @@
   }
 
   async function loadData(data, accessToken) {
+    const request = ++loadSequence;
     let parsedData = null;
     try {
       const raw = data && data.customSettings && data.customSettings.data;
@@ -176,6 +179,7 @@
     }
 
     const resolved = await Promise.all(results);
+    if (request !== loadSequence) return;
     for (const r of resolved){
       container.appendChild(makeCard(r));
     }
