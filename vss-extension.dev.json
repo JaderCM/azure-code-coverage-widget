@@ -3,7 +3,7 @@
   "id": "code-coverage-widget-dev",
   "name": "Code Coverage Widget Dev",
   "description": "Dashboard widget that shows pie charts of code coverage from the last build for selected pipelines.",
-  "version": "1.0.13",
+  "version": "1.0.29",
   "publisher": "JaderCM",
   "content": {
     "details": {
@@ -31,6 +31,11 @@
     {
       "path": "web",
       "addressable": true
+    },
+    {
+      "path": "node_modules/vss-web-extension-sdk/lib",
+      "addressable": true,
+      "packagePath": "web"
     }
   ],
   "links": {
@@ -106,5 +111,5 @@
       }
     }
   ],
-  "scopes": [ "vso.build", "vso.test" ]
+  "scopes": [ "vso.build", "vso.test", "vso.project" ]
 }
