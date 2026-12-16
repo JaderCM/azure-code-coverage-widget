@@ -130,10 +130,9 @@
     const saved = parseSavedSettings(data)
     let currentProject = (saved && saved.project) || dashboardProject
     let selectedIds = (saved && saved.pipelineIds) || []
+    let reloadSequence = 0
     window.allPipelines = []
 
-    // Read from state, not the DOM: right after a project change the list
-    // may still show the previous project's pipelines until reload finishes.
     getCurrentSettings = () => ({ project: currentProject, pipelineIds: selectedIds.slice() })
 
     function notify () {
@@ -157,7 +156,30 @@
         notify()
       }
       setProjectError('')
-      await reload(baseUrl, currentProject, selectedIds, accessToken, select, search)
+      await reload()
+    }
+
+    async function reload () {
+      const request = ++reloadSequence
+      const project = currentProject
+      select.disabled = true
+      window.allPipelines = []
+      render([], select, search)
+      setError('')
+      try {
+        const pipelines = await listPipelines(baseUrl, project, accessToken)
+        if (request !== reloadSequence) return
+        window.allPipelines = pipelines
+        render(selectedIds, select, search)
+        if (!pipelines.length) {
+          setError(`No pipelines found in project "${project}". If you expected pipelines there, check the project name and that you can read builds in that project.`)
+        }
+      } catch (e) {
+        if (request !== reloadSequence) return
+        setError(describePipelineError(e, project))
+      } finally {
+        if (request === reloadSequence) select.disabled = false
+      }
     }
 
     function renderProjectOptions (projectNames) {
@@ -191,8 +213,7 @@
         changeProject(manualInput.value)
       }
     })
-    refresh.addEventListener('click', () =>
-      reload(baseUrl, currentProject, selectedIds, accessToken, select, search))
+    refresh.addEventListener('click', () => reload())
 
     // Populate the project selector. If listing projects fails (for example
     // the vso.project scope has not been approved for this installation yet),
@@ -212,22 +233,7 @@
         'Type the source project name manually below; pipelines are still loaded from that project.')
     }
 
-    await reload(baseUrl, currentProject, selectedIds, accessToken, select, search)
-  }
-
-  async function reload (baseUrl, project, selectedIds, accessToken, select, search) {
-    setError('')
-    try {
-      window.allPipelines = await listPipelines(baseUrl, project, accessToken)
-      render(selectedIds, select, search)
-      if (!window.allPipelines.length) {
-        setError(`No pipelines found in project "${project}". If you expected pipelines there, check the project name and that you can read builds in that project.`)
-      }
-    } catch (e) {
-      window.allPipelines = []
-      render([], select, search)
-      setError(describePipelineError(e, project))
-    }
+    await reload()
   }
 
   function render (selectedIds, select, search) {
