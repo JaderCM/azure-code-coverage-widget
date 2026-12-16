@@ -191,7 +191,7 @@
     await VSS.ready(() => {
       VSS.require(["TFS/Dashboards/WidgetHelpers"], async function (WidgetHelpers) {
         WidgetHelpers.IncludeWidgetStyles();
-        VSS.register("code-coverage-widget", async function () {
+        VSS.register(VSS.getExtensionContext().extensionId, async function () {
           const accessToken = (await VSS.getAccessToken()).token
           return {
             load: function (data) {

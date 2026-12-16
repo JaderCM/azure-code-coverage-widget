@@ -252,7 +252,7 @@
     await VSS.ready(() => {
       VSS.require(['TFS/Dashboards/WidgetHelpers'], async function (WidgetHelpers) {
         WidgetHelpers.IncludeWidgetConfigurationStyles()
-        VSS.register('code-coverage-widget-configuration', async function () {
+        VSS.register(`${VSS.getExtensionContext().extensionId}-configuration`, async function () {
           const select = document.getElementById('pipelines')
           const accessToken = (await VSS.getAccessToken()).token
           const config = VSS.getConfiguration()

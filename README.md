@@ -12,10 +12,12 @@
 
 ## Build/Run
 This extension is pure static HTML/JS and bundles the Azure DevOps Extension SDK locally (no external CDN dependency). No build step is required.
+The SDK's MIT license is included in `web/VSS.SDK.LICENSE.txt`.
 
 ### Package and publish
 1. Update `vss-extension.json` with your `publisher` and repository link.
-2. Install `tfx-cli` if needed: `npm i -g tfx-cli`
-3. Create a VSIX: `tfx extension create --manifest-globs vss-extension.json`
-4. Publish to your publisher: `tfx extension publish --publisher <publisher>`
-5. Install the extension into your Azure DevOps organization and add the widget to a dashboard.
+2. Install project dependencies, including the Extension SDK: `npm ci`
+3. Install `tfx-cli` if needed: `npm i -g tfx-cli`
+4. Create a VSIX: `tfx extension create --manifest-globs vss-extension.json`
+5. Publish to your publisher: `tfx extension publish --publisher <publisher>`
+6. Install the extension into your Azure DevOps organization and add the widget to a dashboard.

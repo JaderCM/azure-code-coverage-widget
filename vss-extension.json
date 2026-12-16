@@ -32,6 +32,11 @@
     {
       "path": "web",
       "addressable": true
+    },
+    {
+      "path": "node_modules/vss-web-extension-sdk/lib",
+      "addressable": true,
+      "packagePath": "web"
     }
   ],
   "links": {
